@@ -24,7 +24,7 @@ SPLITS_FILE = ROOT / "benchmarks" / "splits.json"
 RESULTS_DIR = ROOT / "results"
 
 def resolve_packaged_executable(name: str) -> Path | None:
-    for directory in (ROOT.parent / "bin", ROOT.parents[2] / "ultimate" / "bin"):
+    for directory in [ROOT.parent / "bin"] + ([ROOT.parents[2] / "ultimate" / "bin"] if len(ROOT.parents) > 2 else []):
         candidate = directory / name
         if candidate.is_file():
             return candidate
