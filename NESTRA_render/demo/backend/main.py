@@ -181,7 +181,7 @@ async def solve_stream(req: SolveRequest):
 
     job_id = str(uuid.uuid4())[:8]
     portfolio = (resolve_packaged_executable("nestra_ultimate.exe")
-                 if req.mode == "competition" and req.clearance == 1.0001 and req.seed == 42 else None)
+                 if os.name == "nt" and req.mode == "competition" and req.clearance == 1.0001 and req.seed == 42 else None)
 
     async def event_gen():
         with tempfile.TemporaryDirectory() as td:
